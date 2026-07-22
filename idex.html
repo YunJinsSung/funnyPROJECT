@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Study Log</title>
+    <style>
+        /* 1. 기본 색상 및 폰트 설정 (심플한 소프트 블랙) */
+        :root {
+            --bg-color: #121212;
+            --text-main: #ffffff;
+            --text-sub: #9e9e9e;
+            --card-bg: #1e1e1e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Helvetica Neue', 'Apple SD Gothic Neo', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 2. 화려한 애니메이션 정의 */
+        /* 화면을 열 때 아래에서 위로 스르륵 나타나는 모션 */
+        @keyframes slideUpFade {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 마우스를 올렸을 때 빛이 뿜어져 나오는 모션 */
+        @keyframes glowPulse {
+            0% { box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+            50% { box-shadow: 0 15px 30px rgba(255,255,255,0.15), 0 0 20px rgba(255,255,255,0.1); }
+            100% { box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
+        }
+
+        /* 3. 헤더 (타이틀 영역) */
+        header {
+            margin-top: 15vh;
+            margin-bottom: 60px;
+            text-align: center;
+            /* 헤더 애니메이션 적용 */
+            animation: slideUpFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+        }
+
+        /* 4. 카드 레이아웃 및 디자인 */
+        .card-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            width: 300px;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-decoration: none;
+            color: inherit;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            
+            /* 초기 투명도를 0으로 두고 애니메이션으로 나타나게 함 */
+            opacity: 0; 
+            animation: slideUpFade 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            
+            /* 호버 시 부드러운 전환을 위한 세팅 */
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.4s ease;
+        }
+
+        /* 카드가 순차적으로 나타나도록 딜레이(지연) 설정 */
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+        .card:nth-child(3) { animation-delay: 0.6s; }
+
+        /* 5. 마우스 호버(Hover) 시 화려한 모션 발동 */
+        .card:hover {
+            transform: translateY(-15px) scale(1.03); /* 위로 살짝 떠오르며 커짐 */
+            background-color: #252525; /* 색상이 살짝 밝아짐 */
+            border-color: rgba(255,255,255,0.2);
+            animation: glowPulse 2s infinite; /* 빛나는 애니메이션 반복 */
+            z-index: 10;
+        }
+
+        /* 아이콘 모션 */
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.2) rotate(10deg); /* 아이콘이 커지며 살짝 회전 */
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>CS Study Log</h1>
+        <p>기초부터 심화까지, 컴퓨터 공학 학습 기록</p>
+    </header>
+
+    <div class="card-container">
+        <a href="hardware.html" class="card">
+            <div class="card-icon">🖥️</div>
+            <h2>Hardware</h2>
+            <p>CPU 구조, 메모리 계층, 메인보드 등 컴퓨터를 구성하는 물리적 장치를 학습합니다.</p>
+        </a>
+
+        <a href="gpu.html" class="card">
+            <div class="card-icon">⚡</div>
+            <h2>GPU & AI</h2>
+            <p>병렬 처리의 핵심인 GPU 아키텍처와 최신 그래픽 파이프라인 기술을 탐구합니다.</p>
+        </a>
+
+        <a href="software.html" class="card">
+            <div class="card-icon">⚙️</div>
+            <h2>Software</h2>
+            <p>운영체제, 컴파일 과정, 네트워크 프로토콜 등 시스템을 움직이는 논리를 정리합니다.</p>
+        </a>
+    </div>
+
+</body>
+</html>
